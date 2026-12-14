@@ -1,0 +1,38 @@
+{
+  "school": "TUM",
+  "term": "2026-WiSe",
+  "timezone": "Europe/Berlin",
+  "courses": [
+    {"name": "Circuits / Tutorial", "tier": "core", "group_status": "unverified"},
+    {
+      "name": "Tutorial / Section A",
+      "tier": "tutorium",
+      "group_status": "candidate",
+      "group": "KÜ A",
+      "evidence": ["Synthetic matching course code and two recurring sessions"]
+    },
+    {"name": "Past course", "tier": "archive-ignore"}
+  ],
+  "sources": [
+    {
+      "id": "calendar-classes", "type": "ics-subscription", "scope": "__global__",
+      "credential_ref": "private-calendar-classes", "clean_url": null, "status": "planned"
+    },
+    {
+      "id": "calendar-deadlines", "type": "ics-subscription", "scope": "__global__",
+      "credential_ref": "private-calendar-deadlines", "clean_url": null, "status": "planned"
+    },
+    {
+      "id": "sample-moodle-course", "type": "moodle-course", "scope": "Circuits / Tutorial",
+      "credential_ref": "student-browser-profile",
+      "clean_url": "https://example.invalid/course/view.php?id=42", "status": "planned"
+    }
+  ],
+  "routes": {
+    "archive_owner": "student-primary",
+    "brief_destination": "approved-private-document",
+    "tutor_consumer": "student-teaching-gem",
+    "registrar_consumer": "student-planning-chat",
+    "handoff_writer": "archive-owner-agent"
+  }
+}

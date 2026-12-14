@@ -1,0 +1,12 @@
+{
+  "name": "interactive-tutor",
+  "displayName": "Interactive Tutor",
+  "version": "0.4.0",
+  "description": "Adaptive university tutoring with native in-chat multi-part free-text answer cards (MCP App) and mastery-only progress tracking.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "开始本节线代模块教学，讲完后弹出交互式答题卡让我独立作答",
+    "用交互式图表直观演示特征值与线性变换，再出一道德语原题验收",
+    "从已授权的主档查看学习停点与待复习队列"
+  ]
+}

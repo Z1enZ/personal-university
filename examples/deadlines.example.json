@@ -1,0 +1,24 @@
+[
+  {
+    "id": "example-circuit-exercise-01",
+    "course": "Circuits / Tutorial",
+    "type": "assignment",
+    "title": "Sample circuit exercises",
+    "opens_at": "2026-12-01T09:00:00+01:00",
+    "due_at": "2026-12-14T22:00:00+01:00",
+    "url": "https://example.invalid/assignment/view.php?id=42",
+    "source": "sample-moodle-course",
+    "student_status": "pending"
+  },
+  {
+    "id": "example-registration-window",
+    "course": "__global__",
+    "type": "registration",
+    "title": "Sample registration window",
+    "opens_at": null,
+    "due_at": null,
+    "url": null,
+    "source": "calendar-deadlines",
+    "student_status": "unknown"
+  }
+]

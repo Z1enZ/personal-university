@@ -1,0 +1,39 @@
+{
+  "phase": 2,
+  "tutor": {"native_card": "unverified", "learning_archive": "off", "storage_mode": "mastery-only", "authority": "sqlite", "plugin": "render-only", "chat_fallback_approved": false},
+  "school": "TUM",
+  "term": "example-term",
+  "courses": [
+    {"name": "Sample circuits", "tier": "core"},
+    {"name": "Sample circuits / Tutorial", "tier": "tutorium", "group": null},
+    {"name": "Previous elective", "tier": "archive-ignore"}
+  ],
+  "slots": {
+    "portal": ["tum-moodle"],
+    "mail": ["gmail-forwarding"],
+    "calendar": ["google-calendar-all-subcalendars"],
+    "teaching": "hybrid-private-document-web-chat",
+    "materials_browser": {"sync": "selective-core-pdf-sha256", "browser": "dedicated-profile"},
+    "loop": {
+      "timezone": "Europe/Berlin",
+      "schedule": {"mail-brief": "daily 07:30", "portal-check": "daily 07:45", "weekly-review": "Sunday 18:00"},
+      "selected_optional_jobs": [],
+      "notification_target": "private-host-inbox",
+      "activation": "paused-until-authorized"
+    }
+  },
+  "account_routes": {
+    "portal_reader": "campus-a", "mail_reader": "mail-b", "calendar_reader": "calendar-c",
+    "brief_writer": "docs-d", "brief_target": "private-study-brief",
+    "tutor_consumer": "student-e", "registrar_consumer": "student-e",
+    "job_executor": "agent-f", "notification_recipient": "student-e"
+  },
+  "branches": {
+    "portal": {"status": "needs-user-login", "evidence_ref": null, "next_action": "Complete campus 2FA and retry the selected portal."},
+    "mail": {"status": "selected", "evidence_ref": null},
+    "calendar": {"status": "selected", "evidence_ref": null},
+    "brief": {"status": "selected", "evidence_ref": null},
+    "scheduler": {"status": "planned", "evidence_ref": null}
+  },
+  "next_action": "Resume the portal after login. Confirm the remaining account routes before reading content."
+}
