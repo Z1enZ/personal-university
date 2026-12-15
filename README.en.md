@@ -1,103 +1,94 @@
 # Personal University
 
-<p align="left">
-  <a href="README.md">中文</a> ·
-  <a href="README.en.md"><strong>English</strong></a>
-</p>
+Bring one lecture PDF — let AI explain the concept clearly in your language, quiz you with authentic German exam problems, and pick up where you left off next time.
 
-<p align="left">
-  <a href="https://github.com/zengzien060427-boop/personal-university/actions/workflows/test.yml">
-    <img src="https://github.com/zengzien060427-boop/personal-university/actions/workflows/test.yml/badge.svg" alt="Test" />
-  </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" />
-  </a>
-  <img src="https://img.shields.io/badge/Version-v0.4.0-informational.svg" alt="v0.4.0" />
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB.svg" alt="Python 3.10+" />
-  <img src="https://img.shields.io/badge/MCP%20App-SEP--1865-6D28D9.svg" alt="MCP App SEP-1865" />
-</p>
+[中文](README.md) / **English** · [**Download v0.4.0 Pre-release**](https://github.com/zengzien060427-boop/personal-university/releases/download/v0.4.0/personal-university-v0.4.0.zip) · [**Quick Start**](#quick-start) · [**Report an Issue**](https://github.com/zengzien060427-boop/personal-university/issues)
 
-**Turn your favorite AI assistant into a personal university team** — track Moodle slides, campus emails, and deadlines automatically, practice exam problems with a **native in-chat interactive answer card**, and pick up right where you left off across sessions.
+[![Test](https://github.com/zengzien060427-boop/personal-university/actions/workflows/test.yml/badge.svg)](https://github.com/zengzien060427-boop/personal-university/actions/workflows/test.yml) · MIT License · Packaged release: `v0.4.0` (`main` docs may reflect newer in-progress updates)
 
-> Initially tailored for **TUM (Technical University of Munich)** and **LMU (LMU Munich)**, and adaptable to other universities. Local-first private workspace, open-source under MIT.
+![Personal University Interactive Answer Card Demo (Simulated Host Preview): Left shows fictitious circuit problem EE-01 with German two-part prompt and circuit diagram; right shows live MathML formula preview and partial submission with part b left unanswered](docs/assets/answer-card-demo.png)
+
+> Shown above is a **Simulated Host Preview** using a fictitious circuit exercise (`EE-01`) with zero real student data or personal accounts. Live in-chat interactive answer cards require a host that supports MCP Apps and message callbacks. The in-development step-by-step grading feedback card (`0.4.1-dev.2`) is preview-only and is not part of the `v0.4.0` release package.
 
 ---
 
 ## Why Personal University?
 
-- **Stop chasing scattered updates**: Pull Moodle announcements, new lecture PDFs, campus emails, and multiple sub-calendars into one prioritized deadline brief.
-- **Never lose your place between chats**: Each course keeps a clean learning checkpoint, weak-spot error categories, and next module — start a fresh chat and resume immediately.
-- **Actually learn, don't just read solutions**: Your tutor explains intuition first, walks through a different example, and then gives you an unseen practice problem — **solutions stay strictly hidden until you submit**, followed by step-by-step grading and targeted follow-ups.
-- **Built for bilingual / foreign-language courses**: Learn in your preferred language while keeping authentic course terminology, notation, and original exam phrasing (e.g., Chinese/English explanations + German terms & TUM exam prompts).
-- **Privacy-minimal by default**: Only persists *mastery status, error categories, review queue, next entry, and catch-up state* — **no raw student answers or numeric scores stored by default**. Official logins, course registrations, and graded submissions always stay under your direct control.
+- **Start studying in minutes — connect campus tools later**: Begin with a single local lecture PDF; add Moodle, campus email, calendars, or scheduled reminders only when you choose to authorize them.
+- **Learn by solving, not peeking at solutions**: Your tutor explains intuition and derivations first, demonstrates with different numbers, and then poses an unseen exam-style problem — solutions stay hidden until you submit, followed by part-by-part grading and targeted follow-ups.
+- **Consent-based continuity across chats**: Progress is saved only after your explicit authorization (defaulting to mastery status, error categories, review items, and next entry — without storing raw student answers or numeric scores). Reading back the same private archive lets a new session resume cleanly; cloud sync is strictly opt-in.
+- **Built for TUM & LMU first, adaptable anywhere**: Supports explanations in your preferred language alongside original terminology and exam phrasing. *(A German README is planned as an optional future community contribution.)*
 
 ---
 
-## 3-Step Quick Start
+## Quick Start
 
-### 1. Install the Main Skill
-Import the [`skills/personal-university-bootstrap/`](skills/personal-university-bootstrap/SKILL.md) folder into any Agent Skills–compatible host (Antigravity, Codex, Claude Code, Gemini CLI — or use the included prompt templates in ChatGPT / Claude / Gemini Web).
+**Start with one local lecture file first** — you can skip campus logins, email, calendars, and scheduled jobs until you want them.
 
-### 2. Launch the Setup Wizard in One Sentence
-In a new private student workspace, send:
+### Track A · Agent Users (Antigravity, Codex, Claude Code, Gemini CLI)
+1. Download and unzip [`personal-university-v0.4.0.zip`](https://github.com/zengzien060427-boop/personal-university/releases/download/v0.4.0/personal-university-v0.4.0.zip) (current public test release).
+2. Import the entire [`skills/personal-university-bootstrap/`](skills/personal-university-bootstrap/) directory into your Agent host.
+3. Open a new private study workspace, attach one lecture PDF, and paste the starter prompt below.
 
-> Set up my Personal University — check what integrations are available here, let me pick what to connect, and walk me through verifying it.
+### Track B · Web Chat Users (ChatGPT, Claude, Gemini)
+1. Open [`examples/TUTOR_GEM_INSTRUCTIONS.example.md`](examples/TUTOR_GEM_INSTRUCTIONS.example.md) and copy the tutor instructions into your Project or Gem.
+2. Attach your own lecture PDF or notes and send the starter prompt below.
+3. Note: Ordinary web chat clients **cannot guarantee automated background portal or email checks**; use an Agent host (Track A) if you later want scheduled monitoring.
 
-The agent silently probes available tools, presents a single multi-select setup menu (portals, email, calendars, teaching style, and schedules), and runs a read-only readiness check (`doctor`).
+### Copy-Paste Starter Prompt
 
-### 3. Start Studying (Optional Native Answer Card)
-Try a focused study session right away:
+```text
+Please teach me one concept from the lecture file I provide. Explain it first, walk through a worked example, and then give me one unseen problem to solve on my own. Skip email, calendar, and scheduled tasks for now, and ask me before saving any progress.
+```
 
-> Explain Kirchhoff's Current Law intuitively with a worked example, then give me an unseen multi-part German exam problem to solve on my own.
+> Ready later to connect Moodle, email, sub-calendars, and scheduled checks? Send: *"Set up my Personal University — check what integrations are available here, let me pick what to connect, and walk me through verifying it."*
 
-If your client supports **MCP Apps (SEP-1865)** (such as Antigravity), install the bundled [`plugins/interactive-tutor/`](plugins/interactive-tutor/README.md) plugin to render **native multi-part free-text answer cards right inside the chat** — with live progress counters, partial submission support, and one-click submission back to your tutor for grading.
+---
+
+## Two Layers — Start Light, Add Interactive Cards If Supported
+
+| Layer | Requirements | What You Get |
+|---|---|---|
+| [**Cross-Host Main Skill**](skills/personal-university-bootstrap/) | Any skill/instruction-capable AI; Python 3.10+ stdlib only for local private archive (no npm required) | Five coordinated roles, modular teaching & error-driven drills, opt-in progress continuity, and optional campus monitoring |
+| [**Optional Answer-Card MCP App**](plugins/interactive-tutor/README.md) | Node 20+ to build; host supporting MCP Apps (SEP-1865) + chat message callbacks | Native in-chat multi-part free-text answer card with live progress count and partial submission back to chat |
+
+> On hosts without native interactive cards or message callbacks, the tutor transparently states the limitation and **never fakes a native card** with Markdown blanks, multiple-choice substitutes, flashcards, or external HTML pages. It switches to plain-chat exercises only if you explicitly choose that mode.
 
 ---
 
 ## The 5 Roles
 
-All five roles share one private student archive (public configs use neutral keys; you can give them any nickname you like in your private workspace or Gems):
+All five roles share your authorized private archive (public configs use neutral keys; you may use any display nickname privately):
 
 | Role | Responsibility |
 |---|---|
-| **Tutor · `tutor`** | Teaches one module at a time, demonstrates with visuals/examples, grades step-by-step, and adapts follow-up drills |
-| **Registrar · `registrar`** | Processes campus emails, calendars, and official notices while separating deadlines from your personal completion status |
-| **Coordinator · `coordinator`** | Checks Moodle announcements, slides, and exercise versions, recording canonical links and merging daily briefs |
-| **Reviewer · `reviewer`** | Audits missed updates, stale/broken sources, schedule drift, and delivery health |
-| **Handoff · `handoff`** | Keeps cross-session continuity accurate and verifies clean role handoffs without altering scheduled task prompts |
+| **Tutor · `tutor`** | Explains concepts, works through examples, grades step-by-step, runs targeted follow-ups, and manages evidence-based catch-up |
+| **Registrar · `registrar`** | Summarizes authorized campus emails, sub-calendars, and official notices while separating deadlines from your personal completion status |
+| **Coordinator · `coordinator`** | Checks authorized Moodle announcements, slides, and exercise versions, logging original links and merging briefs |
+| **Reviewer · `reviewer`** | Audits missed updates, stale/broken sources, schedule drift, and delivery gaps |
+| **Handoff · `handoff`** | Verifies cross-session checkpoints and keeps scheduled task prompts unchanged during normal role handoffs |
 
 ---
 
-## Two Layers — Start Simple, Add What You Need
-
-| Layer | Requirements | Best For |
-|---|---|---|
-| [**Cross-Host Main Skill**](skills/personal-university-bootstrap/SKILL.md) | Any prompt/skill-capable AI; Python 3.10+ stdlib only for local archive (zero npm deps) | **Everyone (start here)**: 5-role setup, campus tracking, deadline briefs, and cross-session tutoring |
-| [**Optional Interactive Answer-Card Plugin**](plugins/interactive-tutor/README.md) | Node 20+ to build; host supporting MCP Apps + chat message callback | Students who want **native multi-line subjective answer cards** inside the chat with one-click submit |
-
-> On clients without native interactive cards, the tutor transparently reports the limitation and **never fakes a native card** with Markdown blanks, multiple-choice substitutes, flashcards, or external HTML pages.
-
----
-
-## How It Fits Together
+## Architecture Overview
 
 ```mermaid
 flowchart TD
-    Campus["Authorized Moodle, Mail & Calendars"] --> Ops["Registrar & Coordinator Checks"]
+    Campus["Authorized Moodle, Mail & Calendars (Optional)"] --> Ops["Registrar & Coordinator Checks"]
     Ops --> State["Private Student Archive · SQLite"]
     State --> Brief["Deadline-Sorted Shared Brief"]
     Brief --> Tutor["Tutor · Agent / Web Chat / Gem"]
-    Tutor --> Handoff["Revisioned Handoff & Mastery State"]
+    Tutor --> Handoff["Authorized Mastery State & Continuity Pointer"]
     Handoff --> State
     State --> Review["Reviewer Audits Coverage & Continuity"]
 ```
 
 <details>
-<summary><strong>Show 5-Phase Onboarding Wizard Flow</strong></summary>
+<summary><strong>Show 5-Phase Campus Onboarding Flow</strong></summary>
 
 ```mermaid
 flowchart TD
-    Start["One-Sentence Setup"] --> Detect["Probe Capabilities & Pick Integrations"]
+    Start["Launch Onboarding Wizard"] --> Detect["Probe Capabilities & Pick Integrations"]
     Detect --> Smoke["Verify Real Reads & Brief Round-Trip"]
     Smoke --> Check{"doctor Readiness Check"}
     Check -->|Needs Auth or Evidence| Smoke
@@ -108,7 +99,7 @@ flowchart TD
     Loop -->|Weekly Review| Check
 ```
 
-Progress is saved in your private onboarding plan so you can pause for logins/2FA and resume in a new chat. See [Onboarding Wizard](skills/personal-university-bootstrap/references/onboarding-wizard.md) and [Sanitized Plan Example](examples/onboarding_plan.example.json).
+Wizard state is saved in your private plan so you can pause for logins/2FA and resume when the new session reads that plan back. See [Onboarding Wizard](skills/personal-university-bootstrap/references/onboarding-wizard.md) and [Sanitized Plan Example](examples/onboarding_plan.example.json).
 
 </details>
 
@@ -130,8 +121,8 @@ python skills/personal-university-bootstrap/scripts/campus.py deadline list ./st
 python skills/personal-university-bootstrap/scripts/campus.py export-brief ./student-workspace --out ./student-workspace/shared-brief.md
 ```
 
-- `demo` runs a full offline fixture (global sources, deadlines, brief export, and handoff import) in an isolated folder. Use `--display-offset=+01:00` on real briefs for fixed-offset timestamps.
-- Append `--refresh-templates` to an existing workspace's `init` command (matching school and term) only when you explicitly want to replace managed role/job Markdown templates.
+- `demo` runs strictly offline with fictitious data in an isolated folder. Use `--display-offset=+01:00` on real briefs for fixed-offset timestamps.
+- Append `--refresh-templates` to an existing workspace's `init` command (matching school and term) only when you explicitly want to replace managed role/job Markdown templates (back up local edits first).
 
 </details>
 
@@ -140,38 +131,37 @@ python skills/personal-university-bootstrap/scripts/campus.py export-brief ./stu
 
 ```sh
 cd plugins/interactive-tutor
-npm install
+npm ci
 npm run build
 npm test
 ```
 
-- Bundles a single self-contained `app/answer-card.html` (strict `default-src 'none'` CSP, zero external CDNs) and `server/index.mjs` using `@modelcontextprotocol/ext-apps` and `esbuild`.
-- Defaults to **render-only** (`render_answer_card`) when paired with a SQLite workspace so `campus.py` stays the single writer; standalone JSON persistence (`--standalone-mastery --data-dir=<abs-path>`) is opt-in and mutually exclusive with `campus.sqlite3`. See [Plugin Docs](plugins/interactive-tutor/README.md).
+- Bundles a single self-contained `app/answer-card.html` (strict `default-src 'none'` CSP, no external CDNs) and `server/index.mjs` using `@modelcontextprotocol/ext-apps` and `esbuild`.
+- Defaults to render-only when paired with a SQLite workspace; standalone JSON mode (`--standalone-mastery --data-dir=<abs-path>`) is opt-in and mutually exclusive with `campus.sqlite3`. See [Plugin Docs](plugins/interactive-tutor/README.md).
+- Verify card rendering, partial submission, and message callback inside your actual host client (`doctor` and simulated tests do not replace real-client verification).
 
 </details>
 
 <details>
 <summary><strong>3. Storage Modes, Scheduled Tasks & Reference Docs</strong></summary>
 
-- **Storage modes ([state.md](skills/personal-university-bootstrap/references/state.md))**: New workspaces default to `mastery-only` (persisting only mastery status, 5 error types, review queue, next entry, and catch-up state — blocking raw answers and scores). Pass `--storage-mode full-private` only if you explicitly want private local attempt records.
-- **Scheduled tasks ([scheduled-tasks.md](skills/personal-university-bootstrap/references/scheduled-tasks.md))**: 3 core jobs (`portal-check`, `mail-brief`, `weekly-review`) + 4 optional jobs (`weekly-plan`, `daily-plan`, `portal-evening`, `handoff-check`). Normal role handoffs keep scheduled prompts frozen (`diff = 0`) and update routing pointers in place.
-- **Specs & sanitized templates** *(detailed prompt templates are currently in Chinese)*:
-  - [Interactive Tutor Spec](skills/personal-university-bootstrap/references/interactive-tutor.md) · [Roles & Catch-up](skills/personal-university-bootstrap/references/roles.md) · [Bootstrap & Verification](skills/personal-university-bootstrap/references/bootstrap.md)
-  - [Sources Manifest](examples/sources_manifest.example.json) · [Tutor Gem Template](examples/TUTOR_GEM_INSTRUCTIONS.example.md) · [Registrar Gem Template](examples/REGISTRAR_GEM_INSTRUCTIONS.example.md)
+- **Storage modes ([state.md](skills/personal-university-bootstrap/references/state.md))**: New workspaces default to `mastery-only` (persisting only mastery status, 5 error types, review queue, next entry, and catch-up state — without raw answers or numeric scores). Use `--storage-mode full-private` only if you explicitly choose private local attempt storage.
+- **Scheduled tasks ([scheduled-tasks.md](skills/personal-university-bootstrap/references/scheduled-tasks.md))**: 3 core jobs (`portal-check`, `mail-brief`, `weekly-review`) + 4 optional jobs (`weekly-plan`, `daily-plan`, `portal-evening`, `handoff-check`). Normal role handoffs keep scheduled task prompts unchanged (`diff = 0`).
+- **Specs & sanitized templates** *(detailed prompt references are currently written in Chinese)*: [Interactive Tutor Spec](skills/personal-university-bootstrap/references/interactive-tutor.md) · [Roles & Catch-up](skills/personal-university-bootstrap/references/roles.md) · [Bootstrap & Verification](skills/personal-university-bootstrap/references/bootstrap.md) · [Sources Manifest](examples/sources_manifest.example.json) · [Tutor Gem Template](examples/TUTOR_GEM_INSTRUCTIONS.example.md) · [Registrar Gem Template](examples/REGISTRAR_GEM_INSTRUCTIONS.example.md).
 
 </details>
 
 <details>
 <summary><strong>4. Upgrading Existing Workspaces (v0.1–v0.3.x)</strong></summary>
 
-Back up your private workspace folder first, then run an explicit migration to SQLite schema v4 and check readiness:
+Back up your private workspace first, then run explicit migration to SQLite schema v4 and inspect readiness:
 
 ```sh
 python skills/personal-university-bootstrap/scripts/campus.py status ./student-workspace
 python skills/personal-university-bootstrap/scripts/campus.py doctor ./student-workspace
 ```
 
-Existing read timestamps, role receipts, and private learning history are preserved without silent deletion.
+Existing read timestamps, role receipts, and private history are preserved without automatic deletion.
 
 </details>
 
@@ -180,9 +170,9 @@ Existing read timestamps, role receipts, and private learning history are preser
 
 | Host | Local Setup & CLI | Tutoring & Planning | Scheduled Runs & Connectors |
 |---|---|---|---|
-| Codex, Claude Code, Antigravity, Gemini CLI | Auto-probes Skill, shell, and file permissions; runs CLI locally | Full role-based tutoring; native answer cards on MCP Apps hosts | Connects per account permissions; verify real first runs before enabling |
-| ChatGPT Projects, Claude Projects | Instructions & uploaded files; pair with local CLI agent if desired | Great with shared briefs and revisioned handoff blocks | Verify how background tasks access sources and shared state |
-| Gemini Gems / Web Chats | Copy role instructions and attach/update shared brief | Smooth for hybrid low-quota daily tutoring | Separately verify brief read-back and handoff import |
+| Codex, Claude Code, Antigravity, Gemini CLI | Probes Skill, shell, and file permissions; runs CLI locally | Role-based tutoring; native answer card when MCP Apps + callbacks are verified | Connects per account permissions; verify real first runs before enabling |
+| ChatGPT Projects, Claude Projects | Instructions & uploaded files; pair with local CLI agent when needed | Works well with shared briefs and revisioned handoff blocks | Verify background access to sources and private archive |
+| Gemini Gems / Web Chats | Copy role instructions and attach your own slides or brief | Lightweight daily tutoring; plain web chats cannot guarantee automated polling | Verify brief read-back and handoff import separately |
 
 References: [Agent Skills Spec](https://agentskills.io/specification) · [Gemini CLI Skills](https://geminicli.com/docs/cli/skills/) · [ChatGPT Scheduled Tasks](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt) · [Claude Cowork Scheduled Tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork) · [Gemini Scheduled Actions](https://support.google.com/gemini/answer/17094710)
 
@@ -192,9 +182,9 @@ References: [Agent Skills Spec](https://agentskills.io/specification) · [Gemini
 
 ## Privacy & Safety Boundaries
 
-- Student data lives in a **private workspace outside the repository**; this public repo contains only sanitized examples.
-- University passwords, 2FA sessions, tokenized `.ics` URLs, and browser profiles remain strictly inside your local authorized profile or credential store.
-- Course registration, exam enrollment, official graded submissions, and outgoing emails **always require direct student action or explicit approval**.
+- Private student data stays **outside the repository**; this public repo contains only sanitized examples. Cloud sync is always opt-in with explicit account verification.
+- University passwords, 2FA sessions, tokenized `.ics` URLs, and browser profiles stay strictly in your local authorized profile or credential store.
+- Course enrollment, exam registration, official graded submissions, and outbound emails **always require direct student action or explicit consent**.
 
 ## Testing & License
 
@@ -202,4 +192,4 @@ References: [Agent Skills Spec](https://agentskills.io/specification) · [Gemini
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions tests **Linux / macOS / Windows × Python 3.10–3.14 & Node 20 / 22 / 24** on every push and PR. Licensed under [MIT](LICENSE); see [CHANGELOG](CHANGELOG.md) for release history. *TUM and LMU are mentioned only to indicate initial scope; this is an independent community-maintained project.*
+GitHub Actions continuously tests **Linux / macOS / Windows × Python 3.10–3.14 & Node 20 / 22 / 24**. Licensed under [MIT](LICENSE); see [CHANGELOG](CHANGELOG.md). *TUM and LMU are mentioned only to indicate initial scope; this is an independent community-maintained project.*
