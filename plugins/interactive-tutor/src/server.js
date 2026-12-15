@@ -66,7 +66,7 @@ function updateState(change) {
 
 const server = new McpServer({
   name: "interactive-tutor",
-  version: "0.4.0",
+  version: "0.4.1-dev.2",
 });
 
 registerAppResource(
@@ -110,6 +110,14 @@ const GlossaryItemSchema = z.object({
   meaning: z.string().optional(),
 });
 
+const x = z.number().min(0).max(400);
+const y = z.number().min(0).max(220);
+const figure = z.strictObject({
+  alt: z.string().trim().min(1).max(300),
+  lines: z.array(z.strictObject({ x1:x, y1:y, x2:x, y2:y })).min(1).max(256),
+  labels: z.array(z.strictObject({ x, y, text:z.string().max(64) })).max(40),
+});
+
 registerAppTool(
   server,
   "render_answer_card",
@@ -124,6 +132,7 @@ registerAppTool(
       module: z.string().min(1).describe("Focused knowledge module."),
       title: z.string().min(1).describe("Independent problem title."),
       prompt: z.string().min(1).describe("Full problem statement / setup without any spoilers or answers."),
+      diagram: figure.optional().describe("Optional line drawing in 400 x 220 units. No solutions."),
       glossary: z.array(GlossaryItemSchema).optional().describe("Optional German/domain terms to display as chips."),
       subquestions: z.array(SubquestionSchema).min(1).describe("List of subquestions, each rendered with an independent textarea and points."),
       allow_partial: z.boolean().optional().default(true).describe("Allow submitting with some subquestions left unanswered."),
@@ -142,6 +151,7 @@ registerAppTool(
       module: args.module,
       title: args.title,
       prompt: args.prompt,
+      diagram: args.diagram ?? null,
       glossary: args.glossary || [],
       subquestions: args.subquestions,
       allow_partial: args.allow_partial ?? true,
@@ -167,6 +177,41 @@ const ErrorTypeEnum = z.enum([
   "unit",
   "expression",
 ]);
+
+// Separate call after the tutor has received and graded a submission.
+// This tool neither accepts raw answers nor writes scores into the learning archive.
+const gradePart = z.strictObject({
+  label: z.string().trim().min(1).max(60),
+  max: z.number().positive(),
+  score: z.number().nonnegative().nullable(),
+  feedback: z.string().trim().min(1).max(4000).optional(),
+  errors: z.array(ErrorTypeEnum).max(5).default([]),
+});
+
+registerAppTool(server, "render_feedback_card", {
+  title: "显示逐问批改与追练入口",
+  description: "Only after actual submission. Tutor supplies rubric scores and step feedback. Use null and no feedback for unanswered parts. Do not send raw answers or reveal pending solutions.",
+  inputSchema: z.strictObject({
+    question_id: z.string().trim().min(1).max(100),
+    course: z.string().trim().min(1).max(150),
+    module: z.string().trim().min(1).max(150),
+    parts: z.array(gradePart).min(1).max(40),
+    follow_up: z.enum(["advance", "variant", "reteach", "prerequisite", "pending"]),
+  }),
+  _meta: { ui: { resourceUri: APP_URI } },
+}, async args => {
+  const answered = args.parts.filter(p => p.score !== null);
+  const partial = answered.length !== args.parts.length;
+  if (!answered.length || new Set(args.parts.map(p => p.label)).size !== args.parts.length ||
+      args.parts.some(p => p.score === null ? p.feedback || p.errors.length : p.score > p.max || !p.feedback) ||
+      (partial !== (args.follow_up === "pending"))) {
+    return {isError: true, content: [{type: "text", text: "检查小问编号、分值与反馈。仅部分交卷须用 pending，全答时请选择其他接续动作，未答项不得评分或给出解析。"}]};
+  }
+  return {
+    structuredContent: {kind: "feedback", ...args},
+    content: [{type: "text", text: "已返回批改卡数据，等待学生选择下一步。"}],
+  };
+});
 
 const MasteryStatusEnum = z.enum([
   "unverified",

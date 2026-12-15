@@ -1,10 +1,11 @@
+import { rich, diagram, escapeHtml } from "./content.js";
 import {
   App,
   applyDocumentTheme,
   applyHostStyleVariables,
 } from "@modelcontextprotocol/ext-apps";
 
-const app = new App({ name: "Interactive Tutor Answer Card", version: "0.4.0" }, {});
+const app = new App({ name: "Interactive Tutor Answer Card", version: "0.4.1-dev.2" }, {});
 
 let cardData = null;
 let answers = [];
@@ -12,14 +13,6 @@ let submitted = false;
 let isSending = false;
 
 const rootEl = document.getElementById("app");
-
-function escapeHtml(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
 
 function applyThemeFromContext(ctx) {
   if (!ctx) return;
@@ -40,9 +33,14 @@ function filledCount() {
   return answers.filter((v) => v.trim().length > 0).length;
 }
 
+function previewMath(value) {
+  const html = rich(value);
+  return html.includes("<math ") ? html : "";
+}
+
 function formatPoints(n) {
   const num = Number(n);
-  return Number.isInteger(num) ? `${num}` : num.toFixed(1);
+  return String(Number(num.toFixed(8)));
 }
 
 function setBanner(kind, text) {
@@ -77,6 +75,7 @@ function updateProgressUI() {
 
   const hintEl = document.getElementById("partial-hint");
   if (hintEl) {
+    hintEl.className = filled > 0 && filled < total ? "partial-hint is-partial" : "partial-hint";
     if (cardData.allow_partial === false && filled < total) {
       hintEl.textContent = "本题须完成全部小问。";
     } else if (filled === 0) {
@@ -128,9 +127,9 @@ function buildSubmissionText() {
   lines.push("");
 
   subs.forEach((sq, idx) => {
-    const raw = (answers[idx] || "").trim();
+    const raw = answers[idx] || "";
     lines.push(`### ${sq.label}（${formatPoints(sq.points)} 分）`);
-    lines.push(raw.length > 0 ? raw : "[未作答]");
+    lines.push(raw.trim().length > 0 ? raw : "[未作答]");
     lines.push("");
   });
 
@@ -233,7 +232,7 @@ function render() {
     .map((sq, idx) => {
       const val = answers[idx] ?? "";
       const placeholder =
-        sq.placeholder || "在此写出关键步骤、公式代入与最终结论（支持多行）...";
+        sq.placeholder || "写出步骤和结论。公式可用 $...$ 预览";
       return `
         <section class="sq-card">
           <div class="sq-header">
@@ -243,7 +242,7 @@ function render() {
             </div>
             <span id="sq-status-${idx}" class="sq-status sq-status-empty">未作答</span>
           </div>
-          <div class="sq-prompt">${escapeHtml(sq.prompt)}</div>
+          <div class="sq-prompt">${rich(sq.prompt)}</div>
           <textarea
             id="sq-input-${idx}"
             class="sq-input"
@@ -252,6 +251,7 @@ function render() {
             placeholder="${escapeHtml(placeholder)}"
             ${submitted ? "disabled" : ""}
           >${escapeHtml(val)}</textarea>
+          <div class="math-preview" id="preview-${idx}" aria-label="公式预览">${previewMath(val)}</div>
         </section>
       `;
     })
@@ -273,13 +273,14 @@ function render() {
       </header>
 
       <div class="problem-box">
-        <div class="problem-text">${escapeHtml(cardData.prompt)}</div>
+        <div class="problem-text">${rich(cardData.prompt)}</div>
+        ${diagram(cardData.diagram)}
         ${glossaryHtml}
       </div>
 
       <div class="subquestions">${subquestionsHtml}</div>
 
-      <div id="status-banner" class="banner" hidden></div>
+      <div id="status-banner" role="status" class="banner" hidden></div>
 
       <footer class="footer">
         <div class="progress-wrap">
@@ -308,11 +309,13 @@ function render() {
     autoResizeTextarea(ta);
     ta.addEventListener("input", (e) => {
       answers[idx] = e.target.value;
+      const preview = document.getElementById("preview-" + idx);
+      if (preview) preview.innerHTML = previewMath(answers[idx]);
       autoResizeTextarea(ta);
       updateProgressUI();
     });
     ta.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+      if (!e.isComposing && (e.ctrlKey || e.metaKey) && e.key === "Enter") {
         e.preventDefault();
         handleSubmit();
       }
@@ -336,9 +339,56 @@ function render() {
   updateProgressUI();
 }
 
+const actions = {
+  pending: "继续未答小问", variant: "再练一道变式", reteach: "重新讲解薄弱点",
+  prerequisite: "检查先修知识", advance: "进入下一模块",
+};
+const errorNames = {concept: "概念", formula: "公式", calculation: "计算", unit: "单位", expression: "表达"};
+
+function renderFeedback(data) {
+  const done = data.parts.filter(p => p.score !== null);
+  const subtotal = key => formatPoints(done.reduce((n, p) => n + p[key], 0));
+  const action = actions[data.follow_up];
+  const parts = data.parts.map(p => `
+    <section class="sq-card">
+      <h2 class="sq-label">${escapeHtml(p.label)} · ${p.score === null ? "未作答，待验收" : formatPoints(p.score) + " / " + formatPoints(p.max)}</h2>
+      ${p.score === null ? "" : `${p.errors.length ? `<div class="error-types">${p.errors.map(e => errorNames[e]).join(" · ")}</div>` : ""}
+        <div class="sq-prompt">${rich(p.feedback)}</div>`}
+    </section>`).join("");
+  rootEl.innerHTML = `<div class="shell feedback-card">
+    <div class="meta-row">
+      <span class="badge badge-course">${escapeHtml(data.course)}</span>
+      <span class="badge badge-module">${escapeHtml(data.module)}</span>
+    </div>
+    <h1 class="card-title">逐问批改 · ${escapeHtml(data.question_id)}</h1>
+    <p class="feedback-summary">已答 ${done.length} / ${data.parts.length} · 已答小计 ${subtotal("score")} / ${subtotal("max")}</p>
+    ${parts}<div id="status-banner" role="status" hidden></div>
+    <button class="btn btn-primary" id="follow-up" type="button">${action}</button></div>`;
+  const button = document.getElementById("follow-up");
+  button.addEventListener("click", async () => {
+    if (button.disabled) return;
+    if (!app.getHostCapabilities()?.message) return setBanner("error", "宿主不支持回传，未发送。");
+    button.disabled = true;
+    try {
+      const result = await app.sendMessage({ role: "user", content: [{ type: "text",
+        text: `[教学接续] ${JSON.stringify({course:data.course, module:data.module, parent_question_id:data.question_id, follow_up:data.follow_up})} 请${action}。` }] });
+      if (result?.isError) {
+        button.disabled = false;
+        setBanner("error", "宿主拒绝请求，请稍后重试。");
+      } else setBanner("success", "已请求接续，请在当前对话核对。");
+    } catch {
+      // A transport failure can occur after delivery. Avoid a duplicate request.
+      button.textContent = "送达待核对 · 已锁定重发";
+      setBanner("warning", "送达未确认，请先核对当前会话。若未收到，请在会话中直接请求接续。");
+    }
+  });
+}
+
 function loadPayload(payload) {
   if (isSending || !payload || !Array.isArray(payload.subquestions)) return;
-  const sameQuestion = cardData && cardData.question_id === payload.question_id;
+  const identity = c => JSON.stringify([c.course, c.module, c.question_id, c.prompt,
+    c.diagram ?? null, c.subquestions.map(q => [q.label, q.prompt, q.points])]);
+  const sameQuestion = cardData && identity(cardData) === identity(payload);
   cardData = payload;
   if (!sameQuestion || answers.length !== payload.subquestions.length) {
     answers = payload.subquestions.map(() => "");
@@ -354,6 +404,10 @@ app.ontoolinput = ({ arguments: args }) => {
 };
 
 app.ontoolresult = (result) => {
+  if (result?.structuredContent?.kind === "feedback") {
+    renderFeedback(result.structuredContent);
+    return;
+  }
   if (result?.structuredContent && Array.isArray(result.structuredContent.subquestions)) {
     loadPayload(result.structuredContent);
   }

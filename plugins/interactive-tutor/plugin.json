@@ -1,7 +1,7 @@
 {
   "name": "interactive-tutor",
   "displayName": "Interactive Tutor",
-  "version": "0.4.0",
+  "version": "0.4.1-dev.2",
   "description": "Adaptive university tutoring with native in-chat multi-part free-text answer cards (MCP App) and mastery-only progress tracking.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

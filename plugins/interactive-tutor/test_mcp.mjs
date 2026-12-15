@@ -13,14 +13,14 @@ const transport = new StdioClientTransport({
   args: [serverPath, "--standalone-mastery", `--data-dir=${tmpData}`],
 });
 
-const client = new Client({ name: "self-test", version: "0.4.0" }, {});
+const client = new Client({ name: "self-test", version: "0.4.1-dev.2" }, {});
 process.on("exit", () => fs.rmSync(tmpData, {recursive: true, force: true}));
 await client.connect(transport);
 
 try {
   const { tools } = await client.listTools();
   const toolNames = tools.map((t) => t.name).sort();
-  assert.deepEqual(toolNames, ["get_mastery_state", "render_answer_card", "update_mastery_state"]);
+  assert.deepEqual(toolNames, ["get_mastery_state", "render_answer_card", "render_feedback_card", "update_mastery_state"]);
 
   const renderTool = tools.find((t) => t.name === "render_answer_card");
   assert.equal(renderTool._meta?.ui?.resourceUri, "ui://interactive-tutor/answer-card.html");
@@ -51,6 +51,26 @@ try {
   assert.equal(cardRes.structuredContent.question_id, "LA-M3-Q1");
   assert.equal(cardRes.structuredContent.subquestions.length, 2);
 
+  const part = { label:"a", score:1.25, max:2, feedback:"正确选式，检查单位", errors:["unit"] };
+  const blank = { label:"b", score:null, max:3 };
+  const feedback = {question_id:"Q1", course:"EE", module:"KCL", parts:[part, blank], follow_up:"pending"};
+  const grade = args => client.callTool({ name:"render_feedback_card", arguments:{...feedback,...args}});
+  assert.equal((await grade({})).structuredContent.kind, "feedback");
+  for (const score of [0, 1.25, 2]) {
+    const parts = [{...part,score}];
+    assert.equal((await grade({parts})).isError,true);
+    assert.equal((await grade({parts,follow_up:"variant"})).structuredContent.kind,"feedback");
+  }
+  for (const bad of [{parts:[blank]}, {parts:[part,part]}, {parts:[{...part,score:3}]},
+    {parts:[part,{...blank,feedback:"spoiler"}]}, {follow_up:"advance"}, {answer:"raw"}]) {
+    assert.equal((await grade(bad)).isError,true);
+  }
+  const request = cardRes.structuredContent;
+  const { parent_question_id, ...base } = request;
+  const diagram = { alt:"node", lines:[{x1:0,y1:1,x2:30,y2:1}], labels:[] };
+  const drawing = d => client.callTool({name:"render_answer_card", arguments:{...base, diagram:d}});
+  assert.deepEqual((await drawing(diagram)).structuredContent.diagram,diagram);
+  assert.equal((await drawing({...diagram,html:"script"})).isError,true);
   const html = htmlRes.contents[0].text;
   assert.match(html, /default-src 'none'/);
   assert.doesNotMatch(html, /<script[^>]+src=|<link[^>]+href=|__APP_BUNDLE__/i);
@@ -97,10 +117,10 @@ try {
 } finally {
   await client.close();
 }
-const renderOnly = new Client({ name: "render-only", version: "0.4.0" }, {});
+const renderOnly = new Client({ name: "render-only", version: "0.4.1-dev.2" }, {});
 await renderOnly.connect(new StdioClientTransport({command: process.execPath, args: [serverPath]}));
 try {
-  assert.deepEqual((await renderOnly.listTools()).tools.map(t => t.name), ["render_answer_card"]);
+  assert.deepEqual((await renderOnly.listTools()).tools.map(t => t.name), ["render_answer_card", "render_feedback_card"]);
 } finally {
   await renderOnly.close();
 }
