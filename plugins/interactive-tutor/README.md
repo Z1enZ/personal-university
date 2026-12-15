@@ -11,7 +11,7 @@ npm run build
 npm test
 ```
 
-构建生成 server/index.mjs 与 app/answer-card.html，保留它们的相对位置。支持插件清单和变量替换的宿主可加载本目录。其它宿主注册 stdio 服务，命令为 node，首个参数为构建后 index.mjs 的绝对路径。不要把占位变量原样交给不支持它们的宿主。无需公开端口。官方 @modelcontextprotocol/ext-apps 与 esbuild 将 UI 内嵌为单文件，默认 CSP 为 `default-src 'none'`，仅允许内联脚本和样式，不加载外部 CDN。
+构建生成 server/index.mjs 与 app/answer-card.html，保留它们的相对位置。支持插件清单和变量替换的宿主（例如 Antigravity）可将构建后的本目录（不含 `node_modules`）放到 `~/.gemini/config/plugins/interactive-tutor/` 后自动发现并加载。其它宿主注册 stdio 服务，命令为 node，首个参数为构建后 index.mjs 的绝对路径。不要把占位变量原样交给不支持它们的宿主。无需公开端口。官方 @modelcontextprotocol/ext-apps 与 esbuild 将 UI 内嵌为单文件，默认 CSP 为 `default-src 'none'`，仅允许内联脚本和样式，不加载外部 CDN。
 
 ## 选一个主档案
 
