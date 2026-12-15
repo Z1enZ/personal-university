@@ -44,9 +44,9 @@ Please teach me one concept from the lecture file I provide. Explain it first, w
 > Ready later to connect Moodle, email, sub-calendars, and scheduled checks? Send: *"Set up my Personal University — check what integrations are available here, let me pick what to connect, and walk me through verifying it."*
 
 ### 3 Quick Questions Before You Start
-- **Does this cost extra?** No — Personal University is open-source under the MIT license with no extra subscription or backend server; just use the AI assistant you already have.
-- **Is my university login safe?** Official sign-ins, 2FA, course registrations, and graded submissions always remain under your direct control; credentials stay strictly in your local authorized environment and never enter this repository.
-- **Will it work with my AI?** Unified workspaces (Antigravity, unified Chat+Work ChatGPT, unified Chat+Cowork Claude, Codex, Claude Code) work best as a single-surface loop; plain web chats or separate-quota companions (such as Gemini Web) can start immediately via Track B.
+- **Does this cost extra?** The project is free under MIT and requires no dedicated server. AI services and connectors may have plan fees or usage limits.
+- **How do I protect my account?** Sign in on the official campus site and handle 2FA, registration and submissions yourself. Keep passwords, codes and private subscription links out of chats and repositories.
+- **Will it work with my AI?** Start with Track B. For automation, verify archive access, connectors and scheduled runs separately in your current session.
 
 ---
 
@@ -175,8 +175,8 @@ Existing read timestamps, role receipts, and private history are preserved witho
 
 | Host Capability Tier | Local Setup & CLI | Tutoring & Planning | Scheduled Runs & Connectors |
 |---|---|---|---|
-| **Unified Workspaces** (Antigravity, unified Chat+Work ChatGPT, unified Chat+Cowork Claude, Codex, Claude Code) | Probes current session's Skill, shell, and file permissions; runs CLI locally when permitted | **Recommended single-surface loop**; uses native answer card when MCP Apps + callbacks are verified | Connects per account permissions; verify real first runs before enabling |
-| **Plain Web Chat / Separate-Quota Companions** (tool-less web sessions, Gemini Gems) | Zero local install to try; pair with a local Agent if you later want automated checks | Copy tutor instructions and attach your own slides or brief; optional split-quota setup | Plain web chats cannot guarantee automated polling; verify brief read-back and handoff separately |
+| **Tool-enabled sessions** (e.g. Antigravity, ChatGPT, Claude, Codex, Claude Code, Gemini CLI) | Probes current session's Skill, shell, and file permissions; runs CLI locally when permitted | **Recommended single-surface loop**; uses native answer card when MCP Apps + callbacks are verified | Connects per account permissions; verify real first runs before enabling |
+| **Chat-only or separate tutoring** (e.g. web chats, Gems) | Try tutoring first and connect an authorized agent for polling later | Attach slides or a private brief. Quota sharing depends on your plan | Verify brief access and handoff imports separately. Use manual updates without a scheduler |
 
 References: [Agent Skills Spec](https://agentskills.io/specification) · [Gemini CLI Skills](https://geminicli.com/docs/cli/skills/) · [ChatGPT Scheduled Tasks](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt) · [Claude Cowork Scheduled Tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork) · [Gemini Scheduled Actions](https://support.google.com/gemini/answer/17094710)
 

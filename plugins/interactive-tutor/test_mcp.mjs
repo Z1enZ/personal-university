@@ -67,6 +67,16 @@ try {
   }
   const request = cardRes.structuredContent;
   const { parent_question_id, ...base } = request;
+  const hintCard = placeholder => client.callTool({name:"render_answer_card", arguments:{
+    ...base, diagram: undefined, subquestions: [{...base.subquestions[0], placeholder}, base.subquestions[1]]
+  }});
+  for (const hint of ["\\frac{U}{R}", "$x$", "`x`", "\\(x\\)", "  "]) {
+    const card = (await hintCard(hint)).structuredContent;
+    assert.deepEqual(card.subquestions, base.subquestions);
+  }
+  for (const hint of ["写出单位 Ω", "Zeige den Rechenweg.", "Budget $10"]) {
+    assert.equal((await hintCard(hint)).structuredContent.subquestions[0].placeholder,hint);
+  }
   const diagram = { alt:"node", lines:[{x1:0,y1:1,x2:30,y2:1}], labels:[] };
   const drawing = d => client.callTool({name:"render_answer_card", arguments:{...base, diagram:d}});
   assert.deepEqual((await drawing(diagram)).structuredContent.diagram,diagram);

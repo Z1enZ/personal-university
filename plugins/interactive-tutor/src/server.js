@@ -102,7 +102,7 @@ const SubquestionSchema = z.object({
   label: z.string().min(1).describe("Subquestion label, e.g. 'a)' or '1.'"),
   prompt: z.string().min(1).describe("Complete subquestion prompt (German exam phrasing allowed)."),
   points: z.number().positive().describe("Points allocated to this subquestion."),
-  placeholder: z.string().optional().describe("Optional short hint inside the textarea."),
+  placeholder: z.string().optional().describe("Short plain-text hint only. No LaTeX, dollar-delimited math, Markdown backticks or solutions. Put math in prompt."),
 });
 
 const GlossaryItemSchema = z.object({
@@ -153,7 +153,10 @@ registerAppTool(
       prompt: args.prompt,
       diagram: args.diagram ?? null,
       glossary: args.glossary || [],
-      subquestions: args.subquestions,
+      // Textarea hints cannot render math. Drop only the malformed hint.
+      subquestions: args.subquestions.map(({placeholder, ...part}) =>
+        placeholder?.trim() && !/[`\\\r\n]|\$[^$]+\$/u.test(placeholder)
+          ? {...part, placeholder: placeholder.trim()} : part),
       allow_partial: args.allow_partial ?? true,
     };
 

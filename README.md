@@ -44,9 +44,9 @@
 > 若后续想开启完整的五阶段校园接入（Moodle、邮箱、子日历与定时巡检），再发送：「为我搭建个人大学，先看看这里能接什么，让我一次选好，然后带我跑通。」
 
 ### 新手常见 3 问
-- **需要额外付费吗？** 本项目采用 MIT 协议开源免费，无需额外服务器或订阅费，直接使用你手头已有的 AI 工具即可。
-- **会不会泄露学校账号？** 学校登录、2FA、选课与作业提交始终由你本人完成，密码与私有订阅链接留在你本地受权环境，绝不上传公开仓库。
-- **我手头的 AI 能不能用？** 主流统一工作台（Antigravity、Chat+Work 合并版 ChatGPT、Chat+Cowork 合并版 Claude、Codex、Claude Code）推荐单入口直接闭环；纯网页聊天或独立额度池搭档（如 Gemini 网页）也可先按路线 B 试学。
+- **需要额外付费吗？** 项目按 MIT 协议免费开源，无需自建服务器。AI 工具、连接器及用量限制取决于你的套餐。
+- **如何保护学校账号？** 请本人在学校官方页面登录、完成 2FA、选课与提交。不要将密码、验证码或私有订阅链接发给 AI 或提交到仓库。
+- **我手头的 AI 能不能用？** 可以先按路线 B 试学。完整接入时，按当前会话能否读取档案、连接来源和运行任务分别验证。
 
 ---
 
@@ -175,8 +175,8 @@ python skills/personal-university-bootstrap/scripts/campus.py doctor ./student-w
 
 | 入口类型 | 搭建与本地命令 | 高频教学与规划 | 定时任务与真实连接 |
 |---|---|---|---|
-| **统一工作台宿主**（Antigravity、新版 Chat+Work ChatGPT、新版 Chat+Cowork Claude、Codex、Claude Code） | 自动探测当前会话的 Skill、Shell 与读写权限；具备权限时直接运行 CLI | **默认推荐单入口闭环**；支持 MCP Apps 且已验证回传时可用原生答题卡 | 按账户权限连接来源，定时任务须经本人授权并完成首跑实测 |
-| **纯网页聊天 / 独立额度池搭档**（无工具网页会话、Gemini Gem 等） | 无需本地安装；如需自动化巡检可另配本地 Agent 端 | 复制角色指令并附讲义或简报试学，适合省额度双端分流 | 普通纯聊天无法保证后台自动巡检；简报读取与交接回写需分别验收 |
+| **可用工具的会话**（如 Antigravity、ChatGPT、Claude、Codex、Claude Code、Gemini CLI） | 自动探测当前会话的 Skill、Shell 与读写权限；具备权限时直接运行 CLI | **默认推荐单入口闭环**；支持 MCP Apps 且已验证回传时可用原生答题卡 | 按账户权限连接来源，定时任务须经本人授权并完成首跑实测 |
+| **纯聊天或分开教学**（如网页对话、Gem） | 可先试学，需要巡检时另接有权限的 Agent | 复制导师指令并附讲义或私有简报，额度是否独立取决于套餐 | 分别验证简报读取与交接回写，无调度能力时只手动更新 |
 
 参考：[Agent Skills 规范](https://agentskills.io/specification) · [Gemini CLI Skills](https://geminicli.com/docs/cli/skills/) · [ChatGPT 定时任务](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt) · [Claude Cowork 定时任务](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork) · [Gemini 定时任务](https://support.google.com/gemini/answer/17094710)
 

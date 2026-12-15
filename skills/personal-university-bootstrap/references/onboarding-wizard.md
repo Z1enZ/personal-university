@@ -33,7 +33,7 @@
 | 1 校园门户 | TUM Moodle、LMU Moodle 可按授权多选；仅本地资料导入为替代路径。填学校、学期、课程及 tier |
 | 2 邮件 | Gmail 转发连接器、校园 Webmail（浏览器）可按需选择并按消息 ID 去重；也可暂不接入 |
 | 3 日历 | Google Calendar（枚举所有子日历）、单独 .ics 订阅可多选；也可暂不接入 |
-| 4 教学与规划 | 单选混合省额度模式（Agent 巡检、云端私有文档、Gem/Web Chat 教学）或全 Agent 本地模式 |
+| 4 教学与规划 | 若导师可直接读写授权档案，优先单入口（本地模式）。需要分开教学和巡检时，可选混合模式（私有简报与交接块）。纯聊天可只试学。按实际能力展示，额度是否独立由用户套餐决定，未知时不承诺节省 |
 | 5 资料与浏览器 | 同步策略二选一：核心主课选择性 PDF SHA-256 同步 / 仅元数据链接监控。需要浏览器时再二选一：独立 `--userDataDir` 持久化 profile / 内置临时浏览器 |
 | 6 循环与提醒 | 基础三项 portal-check、mail-brief、weekly-review；可选 weekly-plan、daily-plan、portal-evening、handoff-check。确认所选用途、时刻、周几、时区（默认 Europe/Berlin）、执行入口及提醒目标。允许仅手动运行 |
 

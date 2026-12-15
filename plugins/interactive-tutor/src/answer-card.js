@@ -232,7 +232,7 @@ function render() {
     .map((sq, idx) => {
       const val = answers[idx] ?? "";
       const placeholder =
-        sq.placeholder || "写出步骤和结论。公式可用 $...$ 预览";
+        sq.placeholder || "写出推导步骤和结论，可在下方预览公式。";
       return `
         <section class="sq-card">
           <div class="sq-header">
