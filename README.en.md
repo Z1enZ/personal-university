@@ -1,10 +1,16 @@
 # Personal University
 
-Bring one lecture PDF — let AI explain the concept clearly in your language, quiz you with authentic German exam problems, and pick up where you left off next time.
+**Could you solve it without the lecture notes?** Bring the step that lost you. Get one hint, try a fresh problem and find out exactly what to practise. Optional deadline reminders can follow once you connect and verify campus sources.
 
-[中文](README.md) / **English** · [**Download v0.4.0 Pre-release**](https://github.com/zengzien060427-boop/personal-university/releases/download/v0.4.0/personal-university-v0.4.0.zip) · [**Quick Start**](#quick-start) · [**Report an Issue**](https://github.com/zengzien060427-boop/personal-university/issues)
+**Try it in your usual AI chat.** Paste a practice question or a short excerpt you can share, then send this prompt. No installation or campus login needed for this sample.
 
-[![Test](https://github.com/zengzien060427-boop/personal-university/actions/workflows/test.yml/badge.svg)](https://github.com/zengzien060427-boop/personal-university/actions/workflows/test.yml) · MIT License · Packaged release: `v0.4.0` (`main` docs may reflect newer in-progress updates)
+> I followed this in class but got stuck here: ___. Ask what I tried. Give one hint without revealing the solution, then let me try a similar problem independently. After I reply, check each step and suggest one thing to practise. Don’t create a study record or connect any accounts.
+
+This prompt samples the teaching style. Native answer cards require a compatible host with working submission callbacks. [See the roadmap](ROADMAP.md).
+
+[中文](README.md) / **English** · [**Download v0.4.0 Pre-release**](https://github.com/Z1enZ/personal-university/releases/download/v0.4.0/personal-university-v0.4.0.zip) · [**Quick Start**](#quick-start) · [**Report an Issue**](https://github.com/Z1enZ/personal-university/issues)
+
+[![Test](https://github.com/Z1enZ/personal-university/actions/workflows/test.yml/badge.svg)](https://github.com/Z1enZ/personal-university/actions/workflows/test.yml) · MIT License · Packaged release: `v0.4.0` (`main` docs may reflect newer in-progress updates)
 
 ![Personal University Interactive Answer Card Demo (Simulated Host Preview): Left shows fictitious circuit problem EE-01 with German two-part prompt and circuit diagram; right shows live MathML formula preview and partial submission with part b left unanswered](docs/assets/answer-card-demo.png)
 
@@ -23,17 +29,13 @@ Bring one lecture PDF — let AI explain the concept clearly in your language, q
 
 ## Quick Start
 
-**Start with one local lecture file first** — you can skip campus logins, email, calendars, and scheduled jobs until you want them.
+Already tried a question? Choose the next step by what your current session can do. You can keep using the sample on its own.
 
-### Track A · Agent Users (Antigravity, Codex, Claude Code, Gemini CLI)
-1. Download and unzip [`personal-university-v0.4.0.zip`](https://github.com/zengzien060427-boop/personal-university/releases/download/v0.4.0/personal-university-v0.4.0.zip) (current public test release).
-2. Import the entire [`skills/personal-university-bootstrap/`](skills/personal-university-bootstrap/) directory into your Agent host.
-3. Open a new private study workspace, attach one lecture PDF, and paste the starter prompt below.
+### Track A · Import the Skill
+If your AI supports Skill folders, [download the public test package](https://github.com/Z1enZ/personal-university/releases/download/v0.4.0/personal-university-v0.4.0.zip), unzip it and import [the whole Skill folder](skills/personal-university-bootstrap/). Attach a lecture excerpt and try the prompt below.
 
-### Track B · Web Chat Users (ChatGPT, Claude, Gemini)
-1. Open [`examples/TUTOR_GEM_INSTRUCTIONS.example.md`](examples/TUTOR_GEM_INSTRUCTIONS.example.md) and copy the tutor instructions into your Project or Gem.
-2. Attach your own lecture PDF or notes and send the starter prompt below.
-3. Note: Ordinary web chat clients **cannot guarantee automated background portal or email checks**; use an Agent host (Track A) if you later want scheduled monitoring.
+### Track B · Use tutor instructions
+If your AI accepts instructions, add the [tutor instructions](examples/TUTOR_GEM_INSTRUCTIONS.example.md) to a private project or conversation and try the same prompt. Check archive access, scheduling and notifications separately before relying on them.
 
 ### Copy-Paste Starter Prompt
 

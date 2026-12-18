@@ -1,10 +1,16 @@
 # Personal University · 个人大学
 
-带一份讲义来，让 AI 用中文讲懂概念，再用德语出题，下一次接着学。
+**上课听懂了，合上讲义能自己做出来吗？** 带来卡住的那一步，先拿一个提示，再用一道新题检验。需要截止日期提醒时，可以另行接入并验证学校来源。
 
-**中文** / [English](README.en.md) · [**下载 v0.4.0 测试包**](https://github.com/zengzien060427-boop/personal-university/releases/download/v0.4.0/personal-university-v0.4.0.zip) · [**快速开始**](#快速开始) · [**反馈问题**](https://github.com/zengzien060427-boop/personal-university/issues)
+**现在就试一题。** 在常用 AI 里贴一道允许分享的练习题或一小段讲义，发下面这句话。试学无需安装、登录学校或填写课程表。
 
-[![Test](https://github.com/zengzien060427-boop/personal-university/actions/workflows/test.yml/badge.svg)](https://github.com/zengzien060427-boop/personal-university/actions/workflows/test.yml) · MIT 开源协议 · 当前发布包：`v0.4.0`（与 `main` 开发文档可能有小幅差异）
+> 这道题我听懂了，但自己做到这里就卡住了：___。先问我试过什么，只给一个提示，别提前给答案。再换一道同类题让我独立做，等我答完逐步批改，指出最值得补的一点。这次不建学习档案，不接账号。
+
+这段提示词只体验教学方法。原生答题卡需要宿主支持并验证提交回传。[查看发展路线图](ROADMAP.md)。
+
+**中文** / [English](README.en.md) · [**下载 v0.4.0 测试包**](https://github.com/Z1enZ/personal-university/releases/download/v0.4.0/personal-university-v0.4.0.zip) · [**快速开始**](#快速开始) · [**反馈问题**](https://github.com/Z1enZ/personal-university/issues)
+
+[![Test](https://github.com/Z1enZ/personal-university/actions/workflows/test.yml/badge.svg)](https://github.com/Z1enZ/personal-university/actions/workflows/test.yml) · MIT 开源协议 · 当前发布包：`v0.4.0`（与 `main` 开发文档可能有小幅差异）
 
 ![Personal University 交互式答题卡演示（模拟宿主预览）：左侧为虚构电路课程 EE-01 德语双问题干与电路示意图，右侧为填写公式实时预览与仅交 a 问的部分提交状态](docs/assets/answer-card-demo.png)
 
@@ -23,17 +29,13 @@
 
 ## 快速开始
 
-**建议先用你手头的一份本地讲义试学 10 分钟**——校园登录、邮箱、日历和定时任务以后再按需启用。
+试过第一题后，可以继续临时提问，也可以按当前会话能力选择下列入口。
 
-### 路线 A · Agent 用户（Antigravity、Codex、Claude Code、Gemini CLI）
-1. 下载并解压 [`personal-university-v0.4.0.zip`](https://github.com/zengzien060427-boop/personal-university/releases/download/v0.4.0/personal-university-v0.4.0.zip)（当前公开测试版）。
-2. 把解压后的整个 [`skills/personal-university-bootstrap/`](skills/personal-university-bootstrap/) 文件夹导入你的 Agent 宿主。
-3. 在新的私有学习目录里附上你的讲义，发送下面的启动语即可开始。
+### 路线 A · 可导入 Skill
+[下载公开测试包](https://github.com/Z1enZ/personal-university/releases/download/v0.4.0/personal-university-v0.4.0.zip)，解压并导入[整个 Skill 目录](skills/personal-university-bootstrap/)。附上讲义片段，发送下方启动语。
 
-### 路线 B · 网页聊天用户（ChatGPT、Claude、Gemini）
-1. 打开 [`examples/TUTOR_GEM_INSTRUCTIONS.example.md`](examples/TUTOR_GEM_INSTRUCTIONS.example.md)，复制里面的导师指令粘贴到你的项目指令或 Gem 中。
-2. 附上你自己的讲义 PDF 或笔记，发送下面的启动语即可试学。
-3. 说明：普通网页聊天环境**无法保证后台自动巡检**课程门户或邮件，若需要自动巡检请搭配路线 A 的 Agent 宿主。
+### 路线 B · 可使用对话指令
+把[导师指令](examples/TUTOR_GEM_INSTRUCTIONS.example.md)放进私人项目或当前对话，使用同一句启动语。档案读写、定时运行和通知送达需要分别验证。
 
 ### 可直接复制的首次启动语
 
